@@ -841,7 +841,7 @@ html.js .rail.mixed.in .tile:nth-child(2){transition-delay:.07s}html.js .rail.mi
  if(motion&&IO){
   document.documentElement.classList.add('js');
   const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.2});
-  document.querySelectorAll('.hd,.rail,.mgrid,.panel,.devices').forEach(e=>io.observe(e));
+  document.querySelectorAll('.hd,.rail,.mgrid,.panel,.devices,.ht,.bento,.facts').forEach(e=>io.observe(e));
  }
  // swipe rows with arrows
  document.querySelectorAll('.rail').forEach(rail=>{
