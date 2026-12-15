@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLEXBOX Club OS for the team</title>
+<meta name="claude:search" content="The FLEXBOX Club OS team manual: who does what and step-by-step guides for every staff screen, from check-in to back office. Also a launch-style introduction to FLEXBOX Club OS, the system behind a longevity club. Big headlines and app screens show what members do in LINE (booking, waitlist, results, milestones) and what the club team runs from the desk. Ink, bone and lime brand look, like a product launch page or OS keynote site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--lime:#b4f21d;
+ --bg:light-dark(#f4f2ed,#161614);--ink:light-dark(#0b0b0a,#f4f2ed);--mute:light-dark(#6f6b63,#a29e95);
+ --tile:light-dark(#ffffff,#22221f);--line:light-dark(rgba(11,11,10,.1),rgba(255,255,255,.12))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(48px,9vw,112px);line-height:.98;font-weight:600;letter-spacing:-.035em}
+h2{font-size:clamp(38px,6vw,76px);line-height:1;font-weight:600;letter-spacing:-.03em}
+h3{font-size:clamp(22px,2.4vw,28px);line-height:1.1;font-weight:600;letter-spacing:-.015em}
+.sub{font-size:clamp(18px,1.9vw,23px);line-height:1.4;color:var(--mute);max-width:30em;margin-top:18px}
+.kick{font-size:clamp(17px,1.6vw,21px);font-weight:500;color:var(--mute);margin-bottom:14px}
+.band{padding:clamp(64px,10vw,140px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.c{text-align:center}.c .sub{margin-inline:auto}
+.dark{background:#0b0b0a;color:#f4f2ed;--mute:#9d998f;--tile:#161614;--line:rgba(255,255,255,.12)}
+.green{background:#0e2a20;color:#f4f2ed;--mute:#b6c5bc}
+.dark .kick span,.green .kick span{color:var(--lime)}
+.small{font-size:13px;color:var(--mute)}
+svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top */
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(5vw,16px);background:rgba(11,11,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#f4f2ed;font-size:14px}
+.top svg.logo{height:18px;width:auto;color:#f4f2ed}
+.top nav{display:flex;gap:22px}
+.top nav a{color:#c9c5bc;text-decoration:none;padding:8px 0}
+.top nav a:hover{color:#fff}
+@media(max-width:600px){.top nav a:not(:last-child){display:none}}
+
+/* hero */
+.hero{overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;left:50%;bottom:-160px;width:900px;height:700px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(180,242,29,.28),rgba(180,242,29,0));pointer-events:none}
+.hero .sub{color:#c9c5bc}
+.hero .phone{margin:clamp(48px,7vw,80px) auto 0;position:relative}
+.note{margin-top:18px}
+
+/* phone */
+.phone{width:300px;max-width:100%;aspect-ratio:300/620;border-radius:50px;padding:10px;background:linear-gradient(145deg,#3a3a35,#151513 40%,#2b2b27);box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px #000 inset}
+.scr{height:100%;border-radius:41px;background:#0b0b0a;color:#f4f2ed;overflow:hidden;display:flex;flex-direction:column;font-size:12px;line-height:1.35;text-align:start}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 0;font-size:12px;font-weight:600;position:relative}
+.sb::after{content:"";position:absolute;left:50%;top:9px;transform:translateX(-50%);width:86px;height:25px;border-radius:20px;background:#000}
+.sb span:last-child{display:flex;gap:5px;align-items:center}
+.sb svg{width:15px;height:15px}
+.bd{flex:1;padding:16px 16px 0;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hello b{display:block;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.hello span{color:#9d998f;font-size:11px}
+.ib{width:34px;height:34px;border-radius:50%;background:#1d1d1a;display:grid;place-items:center;position:relative;font-size:16px}
+.ib.dot::after{content:"";position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px #1d1d1a}
+.card{border-radius:20px;background:#1a1a17;padding:14px}
+.flexc{background:radial-gradient(120% 90% at 100% 0%,rgba(180,242,29,.22),rgba(180,242,29,0) 60%),#1a1a17}
+.lbl{font-size:10.5px;color:#9d998f}
+.big{font-size:46px;font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--lime);margin:4px 0 2px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center;font-size:10px;color:#9d998f}
+.wk i{display:block;height:22px;border-radius:7px;background:#262622;margin-bottom:4px;font-style:normal}
+.wk .y{background:var(--lime)}.wk .t{box-shadow:inset 0 0 0 1.5px var(--lime)}
+.ringc{display:flex;align-items:center;gap:14px}
+.ringc svg{width:64px;height:64px;flex:none}
+.ringc b{font-size:15px;font-weight:600;display:block}
+.nx{background:#f4f2ed;color:#0b0b0a}
+.nx .lbl{color:#6f6b63}
+.av{width:34px;height:34px;border-radius:50%;background:#0b0b0a;color:var(--lime);display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
+.nx b{font-size:14px;font-weight:600;display:block}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;background:var(--lime);color:#0b0b0a;font-weight:600;padding:10px;margin-top:10px;font-size:12.5px}
+.btn svg{width:16px;height:16px}
+.tb{display:grid;grid-template-columns:repeat(5,1fr);padding:9px 8px 22px;border-top:1px solid #1f1f1c;background:#0e0e0d;text-align:center;font-size:9.5px;color:#7d7a72;margin-top:auto}
+.tb span svg{width:21px;height:21px;display:block;margin:0 auto 3px}
+.tb .on{color:var(--lime)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);background:#1a1a17;border-radius:11px;padding:3px;font-size:10.5px;text-align:center}
+.seg span{padding:6px 0;border-radius:8px;color:#9d998f}.seg .on{background:#f4f2ed;color:#0b0b0a;font-weight:600}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+.days span{border-radius:12px;background:#1a1a17;padding:6px 0;font-size:10px;color:#9d998f}
+.days b{display:block;font-size:15px;color:#f4f2ed;font-weight:600}
+.days .on{background:var(--lime);color:#0b0b0a}.days .on b{color:#0b0b0a}
+.sl{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 12px;border-radius:16px;background:#1a1a17}
+.sl time{font-weight:600;font-size:13px}
+.sl b{display:block;font-size:12.5px;font-weight:600}
+.sl small{color:#9d998f;font-size:10.5px}
+.pill{border-radius:10px;padding:6px 10px;font-weight:600;font-size:11px;background:#f4f2ed;color:#0b0b0a}
+.pill.w{background:transparent;color:var(--lime);box-shadow:inset 0 0 0 1.5px var(--lime)}
+.res{display:grid;gap:13px}
+.res div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:11.5px}
+.res b{font-weight:600;font-size:12.5px}
+.res .up{color:var(--lime);font-weight:600}
+.bar{grid-column:1/-1;height:7px;border-radius:5px;background:#262622;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:#4a4a43}
+.bar i+i{background:var(--lime);height:3px;top:2px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.quote{border-radius:16px;background:#f4f2ed;color:#0b0b0a;padding:11px 12px;font-size:11.5px}
+
+/* feature rows */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;margin-top:clamp(72px,10vw,140px)}
+.feat.flip .vis{order:-1}
+.vis{display:grid;place-items:center;border-radius:32px;background:#0b0b0a;padding:clamp(32px,5vw,56px) 16px;position:relative;overflow:hidden}
+.vis::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(180,242,29,.2),rgba(180,242,29,0));top:50%;left:50%;transform:translate(-50%,-50%)}
+.vis > *{position:relative}
+.vis.photo{background:#0b0b0a center/cover;min-height:520px;align-content:center}
+.feat h2{font-size:clamp(36px,5vw,64px)}
+
+/* notifications */
+.ntf{width:min(100%,380px);display:grid;gap:10px}
+.n{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;padding:12px 14px;border-radius:22px;background:rgba(244,242,237,.78);color:#0b0b0a;backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);font-size:13.5px;line-height:1.35;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.n .ap{width:38px;height:38px;border-radius:10px;background:#06c755;display:grid;place-items:center;color:#fff;font-size:22px}
+.n .ap svg{fill:#fff;stroke:none}
+.n .h{display:flex;justify-content:space-between;font-size:12px;color:#55524b}
+.n b{font-weight:600}
+.n.big{transform:scale(1.03);background:rgba(255,255,255,.9)}
+
+/* milestone */
+.ms{width:min(100%,320px);aspect-ratio:4/5;border-radius:28px;background:radial-gradient(90% 70% at 80% 10%,rgba(180,242,29,.35),rgba(180,242,29,0) 60%),#141412;color:#f4f2ed;padding:26px;display:flex;flex-direction:column;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.ms svg.logo{height:15px;width:auto;color:#f4f2ed}
+.ms .num{font-size:118px;font-weight:700;line-height:.9;letter-spacing:-.05em;color:var(--lime);margin-top:auto}
+.ms .t{font-size:22px;font-weight:600;line-height:1.15}
+.ms .who{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:13px;color:#9d998f}
+.ms .tick{width:30px;height:30px;border-radius:50%;background:var(--lime);color:#0b0b0a;display:grid;place-items:center}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(48px,6vw,72px)}
+.bt{border-radius:26px;background:var(--tile);padding:28px;display:flex;flex-direction:column;gap:10px;min-height:210px}
+.bt .ic{font-size:30px;color:var(--ink);margin-bottom:auto}
+.bt p{color:var(--mute);font-size:15.5px;line-height:1.45}
+.bt.hl{background:#0b0b0a;color:#f4f2ed;--mute:#9d998f}
+.bt.hl .ic{color:var(--lime)}
+.bt .stat{font-size:56px;font-weight:600;letter-spacing:-.03em;line-height:1;margin-bottom:auto}
+.soonrow{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;margin-top:28px;color:var(--mute);font-size:15px}
+.soonrow b{color:var(--ink);font-weight:500}
+
+/* loop */
+.track{position:relative;margin-top:clamp(56px,7vw,88px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.track::before{content:"";position:absolute;left:0;right:0;top:27px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--lime),rgba(180,242,29,.25))}
+.st{position:relative;text-align:center}
+.st i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 18px;border-radius:50%;background:#0b0b0a;box-shadow:inset 0 0 0 3px var(--lime);color:var(--lime);font-size:24px}
+.st .d{font-size:14px;color:var(--lime);font-weight:500}
+.st h3{margin:4px 0 6px}
+.st p{color:var(--mute);font-size:15px;max-width:15em;margin:0 auto}
+
+/* desk mock */
+.win{margin-top:clamp(48px,6vw,72px);border-radius:16px;background:#fff;color:#0b0b0a;overflow:hidden;box-shadow:0 50px 100px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08);font-size:13px}
+.wbar{display:flex;gap:7px;padding:11px 14px;background:#ebe7df}
+.wbar i{width:11px;height:11px;border-radius:50%;background:#cfcac0}
+.wb{display:grid;grid-template-columns:200px minmax(0,1fr)}
+.side{background:#f7f6f2;border-right:1px solid #ebe7df;padding:16px 10px;display:flex;flex-direction:column;gap:2px}
+.side svg.logo{height:14px;width:auto;margin:0 8px 16px;color:#0b0b0a}
+.side span{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;color:#55524b}
+.side span svg{font-size:16px}
+.side .on{background:#0b0b0a;color:#f4f2ed}.side .on svg{color:var(--lime)}
+.main{padding:20px 22px;display:grid;gap:16px;background:#f4f2ed}
+.main h4{margin:0;font-size:18px;font-weight:600}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kp div{background:#fff;border-radius:10px;padding:12px 14px}
+.kp b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em}
+.kp span{color:#6f6b63;font-size:12px}
+.tbl{background:#fff;border-radius:10px;overflow:hidden}
+.tr{display:grid;grid-template-columns:56px minmax(0,1.3fr) minmax(0,1fr) 98px;gap:10px;padding:10px 14px;border-top:1px solid #f0ede6;align-items:center}
+.tr:first-child{border-top:0;color:#85807a;font-size:11.5px}
+.tag{font-size:11.5px;font-weight:500;padding:3px 8px;border-radius:5px;background:#eef9d6;color:#3f6a00;justify-self:start}
+.tag.due{background:#f0ede6;color:#55524b}.tag.late{background:#fbeed6;color:#8a5a10}
+
+/* roles */
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,64px)}
+.rl{border-radius:24px;background:#161614;padding:26px}
+.rl .ic{font-size:28px;color:var(--lime);margin-bottom:22px}
+.rl ul{list-style:none;margin:12px 0 0;padding:0;color:#9d998f;font-size:15px;display:grid;gap:6px}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 34px;margin-top:40px;color:#c9c5bc;font-size:15px}
+.tools span{display:flex;align-items:center;gap:8px}
+.tools svg{color:var(--lime);font-size:18px}
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,64px)}
+.tz{text-align:center;padding:10px}
+.tz .ic{width:72px;height:72px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:rgba(180,242,29,.12);color:var(--lime);font-size:30px}
+.tz p{color:var(--mute);font-size:15px;margin-top:6px}
+
+.foot{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.foot svg.logo{height:30px;width:auto;color:#f4f2ed}
+.foot a{color:#f4f2ed}
+
+/* motion: content is always visible, it only settles into place */
+@media(prefers-reduced-motion:no-preference){
+ .hero .phone{animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+ @keyframes rise{from{transform:translateY(100px)}to{transform:none}}
+ .rv{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+ .rv.out{transform:translateY(40px) scale(.97)}
+ .ring-a{transition:stroke-dasharray 1.6s cubic-bezier(.2,.7,.2,1)}
+}
+
+@media(max-width:900px){
+ .feat{grid-template-columns:minmax(0,1fr)}
+ .feat.flip .vis{order:0}
+ .bento,.roles,.trust{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wb{grid-template-columns:minmax(0,1fr)}.side{display:none}
+}
+@media(max-width:600px){
+ .bento,.roles,.trust{grid-template-columns:minmax(0,1fr)}
+ .track{grid-template-columns:minmax(0,1fr);gap:36px}
+ .track::before{left:27px;right:auto;top:0;bottom:0;width:4px;height:auto;background:linear-gradient(180deg,var(--lime),rgba(180,242,29,.25))}
+ .st{text-align:start;display:grid;grid-template-columns:58px minmax(0,1fr);gap:0 18px}
+ .st i{margin:0;grid-row:span 3}
+ .st p{margin:0}
+ .kp b{font-size:20px}
+ .tr{grid-template-columns:44px minmax(0,1fr) 84px}.tr span:nth-child(3){display:none}
+ .vis.photo{min-height:440px}
+}
+
+/* manual */
+.man{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start;margin-top:clamp(40px,5vw,64px)}
+.toc{position:sticky;top:76px;display:flex;flex-direction:column;gap:2px;font-size:15px}
+.toc a{color:var(--mute);text-decoration:none;padding:7px 12px;border-radius:8px}
+.toc a:hover{color:var(--ink);background:var(--tile)}
+.ch{padding-bottom:clamp(40px,5vw,64px);margin-bottom:clamp(40px,5vw,64px);border-bottom:1px solid var(--line);scroll-margin-top:76px}
+.ch:last-child{border-bottom:0;margin-bottom:0}
+.ch > h2{font-size:clamp(32px,4vw,48px);margin-bottom:10px}
+.ch > .sub{margin:0 0 28px}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ht{background:var(--tile);border-radius:22px;padding:24px 26px}
+.ht.w{grid-column:1/-1}
+.ht h3{font-size:20px;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.ht h3 svg{color:var(--ink);font-size:22px}
+.dark .ht h3 svg{color:var(--lime)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:12px;font-size:16px;line-height:1.5}
+.steps li{counter-increment:n;position:relative;padding-left:40px;min-height:28px}
+.steps li::before{content:counter(n);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:600}
+.dark .steps li::before{background:var(--lime);color:#0b0b0a}
+.ht p,.ht ul{font-size:15.5px;color:var(--mute);margin:12px 0 0}
+.ht ul{padding-left:1.1em;display:grid;gap:6px}
+.ht ul b,.ht p b{color:var(--ink);font-weight:500}
+.k{display:inline;font-weight:500;font-size:.92em;padding:1px 7px;border-radius:6px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.9}
+.k small{font-weight:400;color:var(--mute);font-size:.9em}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.facts div{background:var(--tile);border-radius:18px;padding:18px}
+.facts b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.facts span{font-size:14px;color:var(--mute)}
+.fix{width:100%;border-collapse:collapse;font-size:15px;background:var(--tile);border-radius:18px;overflow:hidden}
+.fix th,.fix td{text-align:start;padding:13px 16px;border-top:1px solid var(--line);vertical-align:top}
+.fix th{font-weight:500;font-size:13px;color:var(--mute);border-top:0}
+.fix td:first-child{font-weight:500;width:42%}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
+.who span{font-size:12.5px;padding:2px 8px;border-radius:5px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
+@media(max-width:900px){
+ .man{grid-template-columns:minmax(0,1fr)}
+ .ch{scroll-margin-top:130px}
+ .toc{position:sticky;top:64px;z-index:3;flex-direction:row;overflow-x:auto;background:var(--bg);padding:8px 0;margin:0 -4px}
+ .toc a{flex:none}
+ .how{grid-template-columns:minmax(0,1fr)}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){.fix td:first-child{width:auto}.fix thead{display:none}.fix tr{display:grid;padding:10px 0;border-top:1px solid var(--line)}.fix td{border:0;padding:3px 16px}}
+
+.hero .win{margin-top:clamp(40px,6vw,72px);text-align:start}
+.top a{display:flex}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="fx-logo" viewBox="130 136 2340 418">
+<defs>
+<g>
+<g id="glyph-0-0">
+<path d="M 10.609375 -19.34375 L 10.609375 -193.140625 C 10.609375 -201.472656 12.492188 -207.210938 16.265625 -210.359375 C 19.097656 -212.710938 23.503906 -213.890625 29.484375 -213.890625 L 111.546875 -213.890625 C 118.304688 -213.890625 123.648438 -211.375 127.578125 -206.34375 C 131.035156 -201.945312 132.765625 -196.601562 132.765625 -190.3125 C 132.765625 -184.488281 131.347656 -179.648438 128.515625 -175.796875 C 125.691406 -171.953125 121.6875 -170.03125 116.5 -170.03125 L 57.0625 -170.03125 L 57.0625 -131.828125 L 109.1875 -131.828125 C 114.53125 -131.828125 118.773438 -129.742188 121.921875 -125.578125 C 125.066406 -121.410156 126.640625 -116.578125 126.640625 -111.078125 C 126.640625 -105.097656 124.988281 -99.75 121.6875 -95.03125 C 118.382812 -90.320312 114.21875 -87.96875 109.1875 -87.96875 L 57.0625 -87.96875 L 57.0625 -19.34375 C 57.0625 -13.832031 54.742188 -9.226562 50.109375 -5.53125 C 45.472656 -1.84375 40.164062 0 34.1875 0 C 28.84375 0 23.929688 -1.6875 19.453125 -5.0625 C 14.972656 -8.445312 12.023438 -13.207031 10.609375 -19.34375 Z M 10.609375 -19.34375 "/>
+</g>
+<g id="glyph-0-1">
+<path d="M 8.25 -153.515625 L 8.25 -193.140625 C 8.25 -201.316406 10.566406 -207.566406 15.203125 -211.890625 C 19.847656 -216.210938 25.394531 -218.375 31.84375 -218.375 C 38.4375 -218.375 44.285156 -216.484375 49.390625 -212.703125 C 54.503906 -208.929688 57.0625 -204.0625 57.0625 -198.09375 L 57.0625 -47.40625 L 113.90625 -47.40625 C 119.875 -47.40625 124.507812 -45.125 127.8125 -40.5625 C 131.113281 -36 132.765625 -30.492188 132.765625 -24.046875 C 132.765625 -17.765625 131.269531 -12.5 128.28125 -8.25 C 124.820312 -3.375 120.03125 -0.9375 113.90625 -0.9375 L 29.484375 -0.9375 C 22.242188 -0.9375 16.582031 -3.691406 12.5 -9.203125 C 9.664062 -12.972656 8.25 -16.351562 8.25 -19.34375 Z M 8.25 -153.515625 "/>
+</g>
+<g id="glyph-0-2">
+<path d="M 11.5625 -127.109375 L 11.5625 -193.140625 C 11.5625 -200.367188 14.15625 -205.867188 19.34375 -209.640625 C 23.269531 -212.472656 27.75 -213.890625 32.78125 -213.890625 L 110.125 -213.890625 C 116.882812 -213.890625 122.390625 -211.21875 126.640625 -205.875 C 130.410156 -201.15625 132.296875 -195.492188 132.296875 -188.890625 C 132.296875 -183.234375 130.878906 -178.441406 128.046875 -174.515625 C 124.742188 -169.953125 120.34375 -167.671875 114.84375 -167.671875 L 58.484375 -167.671875 L 58.484375 -129.46875 L 110.125 -129.46875 C 115.789062 -129.46875 120.351562 -127.109375 123.8125 -122.390625 C 127.269531 -117.671875 129 -112.328125 129 -106.359375 C 129 -100.859375 127.582031 -95.984375 124.75 -91.734375 C 121.914062 -87.492188 117.984375 -85.375 112.953125 -85.375 L 58.484375 -85.375 L 58.484375 -44.8125 L 110.125 -44.8125 C 118.613281 -44.8125 125.0625 -42.53125 129.46875 -37.96875 C 133.238281 -34.039062 135.125 -29.085938 135.125 -23.109375 C 135.125 -17.296875 133.472656 -12.144531 130.171875 -7.65625 C 126.867188 -3.175781 122.625 -0.9375 117.4375 -0.9375 L 28.0625 -0.9375 C 24.601562 -0.9375 20.988281 -2.742188 17.21875 -6.359375 C 13.445312 -9.984375 11.5625 -13.523438 11.5625 -16.984375 Z M 11.5625 -127.109375 "/>
+</g>
+<g id="glyph-0-3">
+<path d="M 14.390625 -176.875 C 12.816406 -179.851562 11.476562 -182.953125 10.375 -186.171875 C 9.269531 -189.398438 8.71875 -192.035156 8.71875 -194.078125 C 8.71875 -200.992188 11.46875 -206.613281 16.96875 -210.9375 C 22.476562 -215.269531 28.613281 -217.4375 35.375 -217.4375 C 42.445312 -217.4375 47.082031 -215.46875 49.28125 -211.53125 L 89.84375 -158 L 129.46875 -211.53125 C 130.882812 -213.570312 133.082031 -215.222656 136.0625 -216.484375 C 139.050781 -217.742188 142.117188 -218.375 145.265625 -218.375 C 151.710938 -218.375 157.53125 -216.210938 162.71875 -211.890625 C 167.90625 -207.566406 170.5 -201.628906 170.5 -194.078125 C 170.5 -191.722656 170.300781 -189.328125 169.90625 -186.890625 C 169.519531 -184.453125 168.773438 -181.898438 167.671875 -179.234375 L 117.90625 -115.3125 L 172.390625 -44.8125 C 178.515625 -36.632812 181.578125 -28.613281 181.578125 -20.75 C 181.578125 -14.300781 178.75 -8.957031 173.09375 -4.71875 C 168.0625 -0.945312 162.164062 0.9375 155.40625 0.9375 C 152.257812 0.9375 149.425781 0.425781 146.90625 -0.59375 C 144.394531 -1.613281 142.59375 -3.222656 141.5 -5.421875 L 89.84375 -75.9375 L 42.453125 -10.140625 C 39.148438 -6.523438 35.453125 -3.773438 31.359375 -1.890625 C 27.273438 -0.00390625 23.425781 0.9375 19.8125 0.9375 C 14.144531 0.9375 9.425781 -1.179688 5.65625 -5.421875 C 1.882812 -9.671875 0 -15.097656 0 -21.703125 C 0 -25.628906 0.585938 -29.554688 1.765625 -33.484375 C 2.941406 -37.410156 4.945312 -41.1875 7.78125 -44.8125 L 61.3125 -117.90625 Z M 14.390625 -176.875 "/>
+</g>
+<g id="glyph-0-4">
+<path d="M 8.71875 -190.78125 C 9.976562 -197.695312 12.296875 -203.273438 15.671875 -207.515625 C 19.054688 -211.765625 23.03125 -213.890625 27.59375 -213.890625 L 100.46875 -213.890625 C 113.507812 -213.890625 124.984375 -207.914062 134.890625 -195.96875 C 144.796875 -184.019531 149.75 -170.894531 149.75 -156.59375 C 149.75 -148.726562 147.78125 -141.097656 143.84375 -133.703125 C 139.914062 -126.316406 134.023438 -120.1875 126.171875 -115.3125 C 137.796875 -113.738281 147.617188 -107.488281 155.640625 -96.5625 C 163.660156 -85.644531 167.671875 -73.582031 167.671875 -60.375 C 167.671875 -46.851562 163.347656 -34.90625 154.703125 -24.53125 C 144.796875 -12.738281 130.566406 -4.875 112.015625 -0.9375 L 27.59375 -0.9375 C 22.71875 -0.9375 18.351562 -2.46875 14.5 -5.53125 C 10.644531 -8.601562 8.71875 -12.421875 8.71875 -16.984375 Z M 58.015625 -129.46875 L 88.90625 -129.46875 C 92.988281 -129.46875 96.09375 -131.117188 98.21875 -134.421875 C 100.34375 -137.722656 101.40625 -141.734375 101.40625 -146.453125 C 101.40625 -151.796875 100.03125 -156.664062 97.28125 -161.0625 C 94.53125 -165.46875 90.953125 -167.671875 86.546875 -167.671875 L 58.015625 -167.671875 Z M 58.015625 -42.453125 L 93.625 -42.453125 C 102.113281 -42.453125 108.125 -43.828125 111.65625 -46.578125 C 115.195312 -49.328125 116.96875 -53.609375 116.96875 -59.421875 L 116.96875 -63.671875 C 116.96875 -68.546875 115.316406 -73.378906 112.015625 -78.171875 C 108.710938 -82.972656 104.863281 -85.375 100.46875 -85.375 L 58.015625 -85.375 Z M 58.015625 -42.453125 "/>
+</g>
+<g id="glyph-0-5">
+<path d="M 5.421875 -101.40625 L 4.71875 -106.828125 C 4.71875 -143.929688 15.09375 -172.703125 35.84375 -193.140625 C 54.863281 -211.847656 79.15625 -221.203125 108.71875 -221.203125 C 136.382812 -221.203125 159.570312 -212.867188 178.28125 -196.203125 C 200.445312 -176.554688 211.53125 -148.179688 211.53125 -111.078125 L 211.53125 -106.359375 C 211.53125 -89.535156 208.625 -73.65625 202.8125 -58.71875 C 195.738281 -40.476562 185.125 -25.9375 170.96875 -15.09375 C 154.144531 -2.195312 133.394531 4.25 108.71875 4.25 C 97.238281 4.25 85.289062 2.121094 72.875 -2.125 C 53.84375 -8.570312 38.75 -18.554688 27.59375 -32.078125 C 12.8125 -49.835938 5.421875 -72.945312 5.421875 -101.40625 Z M 57.0625 -106.359375 C 57.0625 -86.234375 61.582031 -70.550781 70.625 -59.3125 C 79.664062 -48.070312 92.363281 -42.453125 108.71875 -42.453125 C 124.75 -42.453125 137.484375 -48.582031 146.921875 -60.84375 C 155.878906 -72.476562 160.359375 -87.648438 160.359375 -106.359375 C 160.359375 -129.304688 156.148438 -146.441406 147.734375 -157.765625 C 139.328125 -169.085938 127.734375 -174.75 112.953125 -174.75 L 109.1875 -174.75 C 93.3125 -174.75 80.5 -168.691406 70.75 -156.578125 C 61 -144.472656 56.125 -129.460938 56.125 -111.546875 C 56.75 -109.023438 57.0625 -107.296875 57.0625 -106.359375 Z M 57.0625 -106.359375 "/>
+</g>
+</g>
+
+</defs>
+
+<path fill-rule="nonzero" fill="#b4f21d" fill-opacity="1" d="M 355.351562 474.75 L 380.671875 429.960938 L 304.734375 295.96875 C 288.453125 267.234375 309.207031 231.617188 342.234375 231.617188 L 547.839844 231.617188 L 519.78125 281.371094 L 364.554688 281.371094 C 359.335938 281.371094 356.046875 286.980469 358.589844 291.53125 L 435.894531 429.90625 L 376.9375 534.871094 C 372.5625 542.664062 364.320312 547.484375 355.386719 547.484375 C 346.457031 547.484375 338.222656 542.671875 333.84375 534.886719 L 157.925781 222.242188 C 137.78125 186.4375 163.679688 142.203125 204.761719 142.242188 L 555.664062 142.605469 C 574.335938 142.625 586.207031 162.585938 577.308594 179 L 570.316406 191.902344 L 210.0625 191.902344 C 203.644531 191.902344 199.605469 198.820312 202.761719 204.410156 Z M 355.351562 474.75 "/>
+<g fill="currentColor" fill-opacity="1">
+<use href="#glyph-0-0" x="674.390949" y="454.2898"/>
+<use href="#glyph-0-1" x="906.218318" y="454.2898"/>
+<use href="#glyph-0-2" x="1138.045688" y="454.2898"/>
+<use href="#glyph-0-3" x="1376.634689" y="454.2898"/>
+<use href="#glyph-0-4" x="1659.657269" y="454.2898"/>
+<use href="#glyph-0-5" x="1935.918218" y="454.2898"/>
+<use href="#glyph-0-3" x="2256.612746" y="454.2898"/>
+</g>
+</symbol>
+  <symbol id="fx-mark" viewBox="180 170 790 740"><path fill="#b4f21d" d="M 552.722656 762.511719 L 596.433594 685.207031 L 465.363281 453.933594 C 437.257812 404.339844 473.082031 342.863281 530.085938 342.863281 L 884.960938 342.863281 L 836.535156 428.738281 L 568.609375 428.738281 C 559.605469 428.738281 553.925781 438.417969 558.316406 446.277344 L 691.742188 685.109375 L 589.984375 866.28125 C 582.429688 879.730469 568.207031 888.050781 552.785156 888.050781 C 537.375 888.050781 523.160156 879.742188 515.601562 866.308594 L 211.972656 326.679688 C 177.203125 264.886719 221.902344 188.53125 292.808594 188.605469 L 898.46875 189.230469 C 930.691406 189.261719 951.179688 223.710938 935.828125 252.042969 L 923.757812 274.316406 L 301.960938 274.316406 C 290.882812 274.316406 283.910156 286.253906 289.355469 295.902344 Z"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-concierge-bell" viewBox="0 0 24 24"><path d="M3 20a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z"/><path d="M20 16a8 8 0 1 0-16 0"/><path d="M12 4v4"/><path d="M10 4h4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol><symbol id="i-scan-line" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol><symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol><symbol id="i-settings-2" viewBox="0 0 24 24"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol><symbol id="i-user-cog" viewBox="0 0 24 24"><path d="M10 15H6a4 4 0 0 0-4 4v2"/><path d="m14.305 16.53.923-.382"/><path d="m15.228 13.852-.923-.383"/><path d="m16.852 12.228-.383-.923"/><path d="m16.852 17.772-.383.924"/><path d="m19.148 12.228.383-.923"/><path d="m19.53 18.696-.382-.924"/><path d="m20.772 13.852.924-.383"/><path d="m20.772 16.148.924.383"/><circle cx="18" cy="15" r="3"/><circle cx="9" cy="7" r="4"/></symbol><symbol id="i-log-in" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></symbol><symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-tablet" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol><symbol id="i-circle-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="10" x2="10" y1="15" y2="9"/><line x1="14" x2="14" y1="15" y2="9"/></symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></symbol><symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-package-search" viewBox="0 0 24 24"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m7.5 4.27 9 5.15"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/><circle cx="18.5" cy="15.5" r="2.5"/><path d="M20.27 17.27 22 19"/></symbol><symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol><symbol id="i-shopping-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol><symbol id="i-calendar-plus" viewBox="0 0 24 24"><path d="M16 19h6"/><path d="M16 2v4"/><path d="M19 16v6"/><path d="M21 12.598V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.5"/><path d="M3 10h18"/><path d="M8 2v4"/></symbol><symbol id="i-check-check" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></symbol><symbol id="i-calendar-range" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M17 14h-6"/><path d="M13 18H7"/><path d="M7 14h.01"/><path d="M17 18h.01"/></symbol><symbol id="i-snowflake" viewBox="0 0 24 24"><path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/></symbol><symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol><symbol id="i-pencil-line" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/><path d="m15 5 3 3"/></symbol><symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol><symbol id="i-file-check" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="line" viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6.1c1.5-1.6 2.8-3.4 2.8-5.7C22 6.6 17.5 3 12 3z"/></symbol>
+</svg>
+
+<header class="top">
+ <a href="#top" aria-label="FLEXBOX"><svg class="logo" viewBox="0 0 2340 418" role="img" aria-label="FLEXBOX"><use href="#fx-logo"/></svg></a>
+ <nav aria-label="Sections"><a href="#roles">Roles</a><a href="#loop">90 days</a><a href="#guide">Manual</a><a href="#trust">Health data</a></nav>
+</header>
+<section class="band dark hero c" id="top">
+ <div class="wrap">
+  <p class="kick">FLEXBOX <span>Club OS</span> for the team</p>
+  <h1>Run the whole club.<br>From one record.</h1>
+  <p class="sub">Desk, coaches, assessment and managers share one member card. Members see their side in LINE.</p>
+  <p class="small note">For the FLEXBOX team and consultants. Sample data shown. <a href="/app/" style="color:#f4f2ed">See the member app</a></p>
+  <div class="win rv" role="img" aria-label="The concierge desk screen: arrivals today, check-in status and counts">
+   <div class="wbar"><i></i><i></i><i></i></div>
+   <div class="wb" aria-hidden="true">
+    <div class="side">
+     <svg class="logo" viewBox="0 0 2340 418"><use href="#fx-logo"/></svg>
+     <span class="on"><svg class="i" aria-hidden="true"><use href="#i-concierge-bell"/></svg>Desk</span><span><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Members</span><span><svg class="i" aria-hidden="true"><use href="#i-calendar-days"/></svg>Schedule</span><span><svg class="i" aria-hidden="true"><use href="#i-scan-line"/></svg>Assessment</span><span><svg class="i" aria-hidden="true"><use href="#i-dumbbell"/></svg>Coach</span><span><svg class="i" aria-hidden="true"><use href="#i-trending-up"/></svg>Leads</span><span><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg>Renewals</span><span><svg class="i" aria-hidden="true"><use href="#i-settings-2"/></svg>Back office</span>
+    </div>
+    <div class="main" style="text-align:start">
+     <div class="row"><h4>Concierge desk</h4><span class="small" style="color:#6f6b63">Tuesday 13 April</span></div>
+     <div class="kp"><div><b>42</b><span>Checked in</span></div><div><b>118</b><span>Booked today</span></div><div><b>3</b><span>Tours booked</span></div></div>
+     <div class="tbl">
+      <div class="tr"><span>Time</span><span>Member</span><span>Session</span><span>Status</span></div>
+      <div class="tr"><span>07:00</span><span>Ploy S.</span><span>Strength 1:1</span><span class="tag">Checked in</span></div>
+      <div class="tr"><span>07:30</span><span>Arthit K.</span><span>FLEXRAY</span><span class="tag">Checked in</span></div>
+      <div class="tr"><span>08:00</span><span>Mint W.</span><span>Assisted stretch</span><span class="tag late">5 min late</span></div>
+      <div class="tr"><span>08:15</span><span>Nina R.</span><span>Recovery room</span><span class="tag due">Due</span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+  
+ </div>
+</section>
+<section class="band dark c" id="loop">
+ <div class="wrap">
+  <p class="kick">The <span>90-day loop</span></p>
+  <h2>Built around 90 days.</h2>
+  <p class="sub">Every member, every coach and the desk follow the same cycle.</p>
+  <div class="track">
+   <div class="st"><i><svg class="i" aria-hidden="true"><use href="#i-scan-line"/></svg></i><span class="d">Week 1</span><h3>FLEXRAY</h3><p>Full System Audit. No radiation, just data.</p></div>
+   <div class="st"><i><svg class="i" aria-hidden="true"><use href="#i-route"/></svg></i><span class="d">Day 1</span><h3>Your plan</h3><p>Your coach builds 90 days around your goal.</p></div>
+   <div class="st"><i><svg class="i" aria-hidden="true"><use href="#i-dumbbell"/></svg></i><span class="d">Day 1–80</span><h3>Train</h3><p>Train, stretch, recover. Every session counts.</p></div>
+   <div class="st"><i><svg class="i" aria-hidden="true"><use href="#i-refresh-cw"/></svg></i><span class="d">Day 80–90</span><h3>Re-test</h3><p>See what moved. Then the next 90 begin.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="roles">
+ <div class="wrap">
+  <div class="c">
+   <p class="kick">Who does what</p>
+   <h2>Ten roles. One team.</h2>
+   <p class="sub">One person can hold several roles. Your roles decide which buttons you see.</p>
+  </div>
+  <div class="bento">
+   <div class="bt hl"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-crown"/></svg></span><h3>Owner · เจ้าของ</h3><p>Everything, including owner roles and prices.</p></div>
+   <div class="bt"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg></span><h3>FLEXBOX manager</h3><p>Runs the club: team, prices, approvals, closing incidents.</p></div>
+   <div class="bt"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-user-cog"/></svg></span><h3>Outside consultant</h3><p>Club only. Sees what the manager sees. Money and prices are view-only.</p></div>
+   <div class="bt"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-scan-line"/></svg></span><h3>Physio</h3><p>FLEXRAY, screening, cautions, physio notes.</p></div>
+   <div class="bt"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-dumbbell"/></svg></span><h3>Coach · Stretch coach</h3><p>Sessions, logs, 90-day plans.</p></div>
+   <div class="bt"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-concierge-bell"/></svg></span><h3>Concierge · Sales · Recovery · Finance</h3><p>Desk and selling, leads, recovery rooms, money view.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="guide" style="padding-top:0">
+ <div class="wrap">
+  <div class="c">
+   <p class="kick">Team manual</p>
+   <h2>How to run the club.</h2>
+   <p class="sub">Step by step, with the buttons as they appear on screen. Most screens are in Thai, with English beside.</p>
+  </div>
+  <div class="man">
+   <nav class="toc" aria-label="Manual sections">
+    <a href="#m-start">Sign in</a><a href="#m-team">Team and access</a><a href="#m-members">Members</a><a href="#m-desk">Concierge desk</a><a href="#m-sell">Selling and the till</a><a href="#m-sched">Schedule and classes</a><a href="#m-rec">Recovery board</a><a href="#m-assess">Assessment</a><a href="#m-coach">Coaching and plans</a><a href="#m-leads">Leads</a><a href="#m-renew">Renewals and report</a><a href="#m-back">Back office</a><a href="#m-sop">SOPs</a><a href="#m-data">Health data rules</a><a href="#m-soon">Not ready yet</a>
+   </nav>
+   <div>
+
+    <article class="ch" id="m-start">
+     <h2>Sign in</h2>
+     <p class="sub">The club lives inside S Cube. Same login you use for the hotel.</p>
+     <div class="how">
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-log-in"/></svg>Hotel staff</h3>
+       <ol class="steps"><li>Sign in to S Cube as usual.</li><li>Open the FLEXBOX Club menu.</li><li>Club home shows your roles and the screens you can open.</li></ol></div>
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-user-cog"/></svg>Outside consultants</h3>
+       <ol class="steps"><li>Sign in with the username and password the manager gave you.</li><li>Set your own password the first time.</li><li>You land straight on Club home. Only FLEXBOX opens for you.</li></ol></div>
+     </div>
+    </article>
+
+    <article class="ch" id="m-team">
+     <h2>Team and access</h2>
+     <div class="who"><span>Owner</span><span>Manager</span><span>Consultant</span></div>
+     <div class="how">
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-user-plus"/></svg>Add someone to the team</h3>
+       <ol class="steps"><li>Team and access → <span class="k">Add to the team<small> · เพิ่มคนเข้าทีม</small></span>, then type a name or position.</li><li>Tick their roles under <span class="k">FLEXBOX roles<small> · บทบาทใน FLEXBOX</small></span>.</li><li>Press <span class="k">Add to team<small> · เพิ่มเข้าทีม</small></span>.</li></ol>
+       <p>Change roles by ticking in the team table. Untick every role to take someone off the team. Only an owner can change owner roles, and the last owner can't be removed. Adding hotel employees is for owner and manager.</p></div>
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-key-round"/></svg>Add an outside consultant</h3>
+       <div class="who"><span>Owner</span><span>Manager</span></div>
+       <ol class="steps"><li>Fill in the Thai and English name and a username, e.g. fx.somchai.</li><li>Press <span class="k">Add consultant<small> · เพิ่มที่ปรึกษา</small></span>. The password shows once.</li><li><span class="k">Copy<small> · คัดลอก</small></span>, give it to them yourself, then <span class="k">Sent, close<small> · ส่งแล้ว ปิด</small></span>.</li></ol>
+       <p>Later, under <span class="k">Manage<small> · จัดการ</small></span>: <span class="k">New password<small> · ออกรหัสผ่านใหม่</small></span>, <span class="k">Remove<small> · ถอดสิทธิ์</small></span> or <span class="k">Restore<small> · คืนสิทธิ์</small></span>. No end date. The last 60 changes are in <span class="k">Change history<small> · ประวัติการเปลี่ยนแปลง</small></span>.</p></div>
+     </div>
+    </article>
+
+    <article class="ch" id="m-members">
+     <h2>Members</h2>
+     <p class="sub">One card per member. Every list in the club opens the same card.</p>
+     <div class="how">
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-tablet"/></svg>Sign up a new member</h3>
+       <ol class="steps"><li>Members → <span class="k">Sign up on the iPad<small> · สมัครบน iPad</small></span> and hand over the iPad.</li><li>The member fills in their details, health questions and consents, then signs the club rules: <span class="k">Sign and send<small> · ลงนามและส่ง</small></span>.</li><li>Take the iPad back and press <span class="k">พนักงาน: เปิดการ์ดสมาชิก</span>.</li></ol>
+       <p>Under 20, a guardian signs. Quick add without the iPad: <span class="k">Add member<small> · เพิ่มสมาชิก</small></span>, name and mobile only, then <span class="k">Save member<small> · บันทึกสมาชิก</small></span>. If the mobile is already used, open that card instead.</p></div>
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Link their LINE</h3>
+       <ol class="steps"><li>On the card, press <span class="k">Show LINE link QR<small> · แสดง QR เชื่อม LINE</small></span>.</li><li>The member scans it and signs in with LINE. It works once, for 15 minutes.</li></ol>
+       <p>Lost or new phone: <span class="k">Remove LINE link<small> · ยกเลิกการเชื่อม LINE</small></span>, then show a new QR.</p></div>
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-circle-pause"/></svg>Freeze a membership</h3>
+       <div class="who"><span>Concierge</span><span>Manager</span><span>Owner</span><span>Consultant</span></div>
+       <ol class="steps"><li>Card → Freezes: pick the first and last day and a reason.</li><li>Press <span class="k">Save the freeze<small> · บันทึกการพัก</small></span>.</li></ol>
+       <p>Over the yearly quota needs the manager, owner or consultant to tick the over-quota box. Later: <span class="k">Call off this freeze<small> · ยกเลิกการพักนี้</small></span> or <span class="k">End the freeze today<small> · จบการพักวันนี้</small></span>.</p></div>
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Families</h3>
+       <ul><li><b>Set up</b> (owner, manager, concierge, sales): <span class="k">Set up family<small> · ตั้งครอบครัว</small></span>, <span class="k">Add to family<small> · เพิ่มเข้าครอบครัว</small></span>, <span class="k">Make head<small> · ตั้งเป็นหัวหน้า</small></span>, <span class="k">Remove<small> · ออกจากครอบครัว</small></span>.</li><li><b>FLEX requests from the app</b> (owner, manager) appear on the family head's card: <span class="k">Approve and move<small> · อนุมัติและโอน</small></span> or <span class="k">Decline<small> · ไม่อนุมัติ</small></span> with a reason. You also get a LINE.</li><li><b>Move FLEX at the desk:</b> <span class="k">Move FLEX to family<small> · โอน FLEX ให้คนในครอบครัว</small></span>.</li></ul></div>
+      <div class="ht w"><h3><svg class="i" aria-hidden="true"><use href="#i-notebook-pen"/></svg>Notes, bans and the rest of the card</h3>
+       <ul><li><b>Team notes:</b> <span class="k">Save note<small> · บันทึกโน้ต</small></span>. No health details in notes. Notes are never deleted, only struck out with a reason: <span class="k">Strike out<small> · ขีดฆ่า</small></span>.</li><li><b>Ban</b> (owner, manager, consultant): <span class="k">Ban…<small> · ระงับการใช้บริการ…</small></span> → reason → <span class="k">Confirm the ban<small> · ยืนยันระงับ</small></span>. Undo with <span class="k">Lift the ban<small> · ยกเลิกการระงับ</small></span>.</li><li><b>Consents:</b> <span class="k">Sign on the iPad<small> · เซ็นบน iPad</small></span>, or <span class="k">Withdraw…<small> · ถอน…</small></span>.</li><li><b>Cautions and recovery screening</b> (owner, manager, physio, consultant): <span class="k">Add a caution<small> · เพิ่มข้อควรระวัง</small></span>, <span class="k">Record a screening<small> · บันทึกผลคัดกรอง</small></span>. A screening lasts 12 months.</li><li><b>Read-only:</b> milestones, 90-day habits, and <span class="k">Who changed what<small> · ใครแก้อะไร</small></span>.</li><li><b>Training buddies:</b> manager or owner can <span class="k">End pairing<small> · เลิกจับคู่</small></span> with a reason.</li></ul></div>
+     </div>
+    </article>
+
+    <article class="ch" id="m-desk">
+     <h2>Concierge desk</h2>
+     <p class="sub">Arrivals, the day's checklists, incidents and lost property, on one screen.</p>
+     <div class="how">
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-scan"/></svg>Check in</h3>
+       <ol class="steps"><li>Scan the member's QR or search in <span class="k">Scan or find a member<small> · สแกนหรือค้นหาสมาชิก</small></span>, or pick from <span class="k">Arriving today<small> · มาถึงวันนี้</small></span>.</li><li>Press <span class="k">Check in<small> · เช็กอิน</small></span>. Mention any alert shown.</li><li>On the way out: <span class="k">In the club now<small> · อยู่ในคลับตอนนี้</small></span> → <span class="k">Check out<small> · เช็กเอาต์</small></span>.</li></ol>
+       <p>Banned or frozen members show <span class="k">Cannot enter<small> · เข้าไม่ได้</small></span>. The desk never sees health details.</p></div>
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-clipboard-check"/></svg>Open and close the club</h3>
+       <ol class="steps"><li>Go through the seven areas: handover log, cardio, cable machines, free weights, recovery equipment, lockers, bathrooms.</li><li>Mark each <span class="k">Fine<small> · เรียบร้อย</small></span> or <span class="k">Problem<small> · มีปัญหา</small></span> with a note.</li><li>Press <span class="k">Save checklist<small> · บันทึกเช็กลิสต์</small></span>.</li></ol>
+       <p>One opening and one closing check a day. Saved checks can't be edited.</p></div>
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-triangle-alert"/></svg>Log an incident</h3>
+       <ol class="steps"><li>Fill in type, when (up to 30 days back), where, what happened, who, and what was done.</li><li>Write the <span class="k">Summary for the hotel<small> · สรุปสำหรับโรงแรม</small></span>. It's all the hotel sees.</li><li>Press <span class="k">Log incident<small> · บันทึกเหตุการณ์</small></span>.</li></ol>
+       <p>The manager or owner closes it with a follow-up: <span class="k">Close incident<small> · ปิดเรื่อง</small></span>. It also shows in the hotel's incident report as FLEXBOX, and closes there too.</p></div>
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-package-search"/></svg>Lost and found</h3>
+       <ol class="steps"><li><span class="k">Log found item<small> · บันทึกของหาย</small></span>: what, where, when, one photo, owner if known.</li><li>When it's collected: <span class="k">Hand back<small> · คืนของ</small></span> → <span class="k">บันทึกการคืน</span>.</li></ol></div>
+     </div>
+    </article>
+
+    <article class="ch" id="m-sell">
+     <h2>Selling and the till</h2>
+     <div class="who"><span>Owner</span><span>Manager</span><span>Concierge</span><span>Sales</span></div>
+     <div class="how">
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-banknote"/></svg>Open and close the till</h3>
+       <ol class="steps"><li>Shift and cash → <span class="k">Open the till<small> · เปิดกะ</small></span> with the starting cash.</li><li>At the end: <span class="k">Close the till<small> · ปิดกะ</small></span>, enter the cash counted.</li><li>If it doesn't match, give the reason.</li></ol>
+       <p>Finance and consultants can view only.</p></div>
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-shopping-cart"/></svg>Sell a package</h3>
+       <ol class="steps"><li>Open the member card → <span class="k">Sell<small> · ขาย</small></span> and choose what to sell.</li><li>Add the payment. Split it with <span class="k">แบ่งจ่ายอีกช่องทาง</span>.</li><li>Choose the seller and press <span class="k">ยืนยันการขาย ฿…</span>.</li></ol>
+       <p>Void (owner, manager): <span class="k">Void<small> · ยกเลิกการขาย</small></span>, only while the shift is open and before any FLEX is used. Shop and bar items are sold on the S Cube POS.</p></div>
+     </div>
+    </article>
+
+    <article class="ch" id="m-sched">
+     <h2>Schedule and classes</h2>
+     <div class="how">
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-calendar-plus"/></svg>Book for a member</h3>
+       <ol class="steps"><li>Member card → Bookings → <span class="k">จองให้สมาชิก</span>.</li><li>Choose service, room, date, time and who runs it.</li><li>Press <span class="k">จอง · N FLEX</span>.</li></ol>
+       <p>Cancel with <span class="k">ยืนยันยกเลิก</span>. A late cancel keeps the FLEX. Only owner or manager can give it back: <span class="k">คืน FLEX ให้ (ผู้จัดการอนุมัติ)</span>.</p></div>
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-check-check"/></svg>Close a session</h3>
+       <ol class="steps"><li>Schedule → <span class="k">Day by room<small> · รายวันตามห้อง</small></span>.</li><li><span class="k">Attended<small> · มาแล้ว</small></span>, choose who ran it, then <span class="k">บันทึกว่ามาแล้ว</span>. Or <span class="k">No-show<small> · ไม่มา</small></span>: the FLEX is kept.</li></ol>
+       <p>The <span class="k">On shift<small> · เข้างานวันนี้</small></span> card reads the team's roster in S Cube Work Schedule. Members can only book a person while they're on shift.</p></div>
+      <div class="ht w"><h3><svg class="i" aria-hidden="true"><use href="#i-calendar-range"/></svg>Classes</h3>
+       <div class="who"><span>Owner</span><span>Manager</span><span>Consultant</span></div>
+       <ol class="steps"><li>Classes → <span class="k">Add class<small> · เพิ่มคลาส</small></span> for the week.</li><li>Press <span class="k">Publish this week<small> · เผยแพร่ตารางสัปดาห์นี้</small></span>. Members can book once it's out.</li><li>On a class: book a member <span class="k">จอง (N FLEX)</span>, or <span class="k">Join waitlist<small> · ต่อคิว</small></span> when full. From the waitlist: <span class="k">Move in<small> · ย้ายเข้าคลาส</small></span> or <span class="k">Leave queue<small> · ออกจากคิว</small></span>.</li></ol>
+       <p><span class="k">Cancel class<small> · ยกเลิกคลาส</small></span> gives everyone their FLEX back and messages them.</p></div>
+     </div>
+    </article>
+
+    <article class="ch" id="m-rec">
+     <h2>Recovery board</h2>
+     <div class="how">
+      <div class="ht w"><h3><svg class="i" aria-hidden="true"><use href="#i-snowflake"/></svg>Run the recovery rooms</h3>
+       <ol class="steps"><li><span class="k">Start session<small> · เริ่มเซสชัน</small></span> when the member goes in.</li><li><span class="k">End session (attended)<small> · จบเซสชัน (มาแล้ว)</small></span> when they come out.</li><li><span class="k">Cleaned<small> · ทำความสะอาดแล้ว</small></span> after cleaning.</li></ol>
+       <p>A red frame means the member isn't screened for that room. To take a machine out: <span class="k">Take out<small> · ปิดเครื่อง</small></span> and <span class="k">Back in service<small> · เปิดใช้</small></span> (recovery attendant, owner, manager, consultant).</p></div>
+     </div>
+    </article>
+
+    <article class="ch" id="m-assess">
+     <h2>Assessment</h2>
+     <div class="who"><span>Physio</span><span>Manager</span><span>Owner</span><span>Consultant</span></div>
+     <div class="how">
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-scan-line"/></svg>Run a FLEXRAY</h3>
+       <ol class="steps"><li>FLEXRAY and physio → assessment room → <span class="k">เริ่ม FLEXRAY</span>. Forms must be signed and the health consent in place.</li><li>Enter each value and the machine's range, attach machine reports (PDF or photo, 4 MB each), <span class="k">Save<small> · บันทึก</small></span>.</li><li><span class="k">Sign and lock<small> · ลงนามและล็อก</small></span> when done, or <span class="k">Discard draft<small> · ยกเลิกร่าง</small></span>.</li></ol>
+       <p>The screen also lists unsigned FLEXRAYs (<span class="k">ทำต่อ</span>), re-tests due (<span class="k">เริ่มวัดผลซ้ำ</span>) and screenings about to expire.</p></div>
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-stethoscope"/></svg>DNA and physio notes</h3>
+       <ul><li><b>DNA:</b> <span class="k">บันทึกผล DNA</span> or <span class="k">ดูผลจากแล็บ</span> on the card.</li><li><b>Physio notes:</b> <span class="k">เขียนบันทึก</span>, <span class="k">เปิดอ่านบันทึก</span>. Never edited; strike out with a reason.</li><li>The whole team can see the assessment list. Results open only with the member's consent.</li></ul></div>
+     </div>
+    </article>
+
+    <article class="ch" id="m-coach">
+     <h2>Coaching and plans</h2>
+     <div class="how">
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-layout-dashboard"/></svg>Coach home</h3>
+       <ul><li>Your day: each member's day of 90, cautions, and whether the session is logged.</li><li>Re-tests in the next 14 days, and <span class="k">Members slipping<small> · สมาชิกที่เริ่มหลุด</small></span> by Momentum.</li><li>See another coach's day with <span class="k">Showing<small> · ดูของ</small></span>.</li></ul></div>
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-pencil-line"/></svg>Log a session</h3>
+       <div class="who"><span>Coach</span><span>Stretch</span><span>Physio</span><span>Manager</span><span>Owner</span></div>
+       <ol class="steps"><li>Card → <span class="k">บันทึกการฝึก</span>: the work done, RPE 1–10 and a note.</li><li>Press <span class="k">Save log<small> · บันทึกเซสชัน</small></span>. Up to 30 days after the session.</li><li>Range of motion: <span class="k">Add a measure<small> · เพิ่มองศา</small></span> (joint, side, degrees).</li></ol></div>
+      <div class="ht w"><h3><svg class="i" aria-hidden="true"><use href="#i-route"/></svg>Build a 90-day plan</h3>
+       <div class="who"><span>Coach</span><span>Manager</span><span>Owner</span></div>
+       <ol class="steps"><li>Card → 90-day plan → <span class="k">Create plan<small> · สร้างแผน</small></span>. Optionally <span class="k">เริ่มจากแม่แบบ</span> → <span class="k">ใช้แม่แบบนี้</span>.</li><li>Set the plan coach, the goal, FLEXRAY targets and the weekly sessions.</li><li><span class="k">Save as draft<small> · บันทึกเป็นร่าง</small></span>, then <span class="k">Sign and start<small> · ลงนามเริ่มแผน</small></span>.</li><li>Follow it week by week in <span class="k">ดูแผนทีละสัปดาห์</span>: attended out of planned, and <span class="k">จอง</span> for each planned session. Book the re-test from day 85.</li></ol>
+       <p>Momentum runs 0–100: Strong, Steady, Slipping, At risk. Goal templates live in Back office → Plan templates.</p></div>
+     </div>
+    </article>
+
+    <article class="ch" id="m-leads">
+     <h2>Leads</h2>
+     <div class="who"><span>Everyone views</span><span>Owner, manager, concierge, sales change</span></div>
+     <div class="how">
+      <div class="ht w"><h3><svg class="i" aria-hidden="true"><use href="#i-trending-up"/></svg>From first contact to member</h3>
+       <ol class="steps"><li><span class="k">Add lead<small> · เพิ่มลูกค้ามุ่งหวัง</small></span>: name, mobile, source, next step with a due date, and who owns it.</li><li>Move it along with <span class="k">Move stage<small> · ย้ายขั้น</small></span>: New → Contacted → Tour booked → Tour done → FLEXRAY booked → FLEXRAY done. A tour needs its date and time.</li><li>Add notes as you go. Overdue and due-today come first.</li><li>Ready? <span class="k">Sign up as member<small> · สมัครเป็นสมาชิก</small></span> opens the member form already filled in.</li></ol>
+       <p>Lost leads need a reason: price, timing, travel, chose elsewhere, not ready, can't reach, other. <span class="k">Reopen<small> · เปิดกลับมาทำต่อ</small></span> brings one back. One open lead per phone number.</p></div>
+     </div>
+    </article>
+
+    <article class="ch" id="m-renew">
+     <h2>Renewals and the daily report</h2>
+     <div class="how">
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg>Renewals</h3>
+       <ul><li>Members due each month, grouped by level: Strong, Steady, Slipping, At risk, Frozen, Ended.</li><li>Each level has a suggested next step.</li><li>Record a call with <span class="k">Add contact note<small> · บันทึกการติดต่อ</small></span>.</li></ul></div>
+      <div class="ht"><h3><svg class="i" aria-hidden="true"><use href="#i-file-spreadsheet"/></svg>Daily report</h3>
+       <ul><li>New leads, tours, incidents, purchases, and the opening and closing checks.</li><li>Purchases show only to people who see money.</li><li><span class="k">Export Excel<small> · ส่งออก Excel</small></span> for a copy.</li></ul></div>
+     </div>
+    </article>
+
+    <article class="ch" id="m-back">
+     <h2>Back office</h2>
+     <p class="sub">Prices and club rules. Every change keeps its history.</p>
+     <div class="who"><span>Owner and manager edit</span><span>Consultants view drafts and history</span><span>Everyone else sees what's in force</span></div>
+     <div class="how">
+      <div class="ht w"><h3><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg>Change a price or rule</h3>
+       <ol class="steps"><li>Edit the figures under FLEX per service, or Plans and rules.</li><li>Choose <span class="k">Right away<small> · มีผลทันที</small></span> or a start date (from midnight).</li><li>Press <span class="k">บันทึกราคาและกติกาชุดใหม่</span>, then <span class="k">ส่งรหัสยืนยันทาง LINE</span>.</li><li>Enter the 6-digit code from your own LINE and press <span class="k">ยืนยัน</span>.</li></ol>
+       <p>The code lasts 5 minutes; you need your LINE linked to S Cube. A scheduled change can be cancelled, also with a code, but not edited. Services, rooms and equipment change without a code, and are logged. Rules here include free-cancel hours, freeze days, family transfers, waitlist timings and the hotel guest price.</p></div>
+     </div>
+    </article>
+
+    <article class="ch" id="m-sop">
+     <h2>SOPs</h2>
+     <div class="how">
+      <div class="ht w"><h3><svg class="i" aria-hidden="true"><use href="#i-book-open"/></svg>FLEXBOX procedures</h3>
+       <p style="margin-top:0">FLEXBOX SOPs use the same SOP screens as the hotel, kept to the FLEXBOX department. Write, then <span class="k">ส่งเพื่ออนุมัติ</span> for the usual approval. Consultants see and write FLEXBOX SOPs only.</p></div>
+     </div>
+    </article>
+
+    <article class="ch" id="m-data">
+     <h2>Health data rules</h2>
+     <div class="how">
+      <div class="ht w"><h3><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Every time</h3>
+       <ul><li>Health data opens only while the member's health consent stands. Every open is logged with your name.</li><li>Never write health details in team notes or the hotel summary of an incident.</li><li>ID and passport numbers show the last 4 digits only.</li><li>Nobody outside the FLEXBOX team sees member health data, hotel staff included.</li></ul></div>
+     </div>
+    </article>
+
+    <article class="ch" id="m-soon">
+     <h2>Not ready yet</h2>
+     <div class="how">
+      <div class="ht w"><h3><svg class="i" aria-hidden="true"><use href="#i-hourglass"/></svg>Coming before or after opening</h3>
+       <ul><li>Receipts and tax invoices, and refunds after a shift closes.</li><li>Members topping up FLEX in LINE, and inviting a friend.</li><li>The weekly plan with Confirm in the member app.</li><li>Opening a repair job from a checklist problem, and FLEXBOX items in the hotel's lost and found list.</li><li>Cancelling a membership: for now use a ban, a freeze or voiding the sale.</li></ul>
+       <p>The club opens to the team when FLEXBOX switches it on. Screens and rules may still change before then.</p></div>
+     </div>
+    </article>
+
+   </div>
+  </div>
+ </div>
+</section>
+<section class="band green c" id="trust">
+ <div class="wrap">
+  <h2>Your health data<br>stays in the club.</h2>
+  <div class="trust">
+   <div class="tz"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-file-check"/></svg></div><h3>Consent first.</h3><p>Nothing is collected without it.</p></div>
+   <div class="tz"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></div><h3>Every look logged.</h3><p>Who opened what, and when.</p></div>
+   <div class="tz"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></div><h3>Club team only.</h3><p>Not the front desk screen. Not anyone outside.</p></div>
+   <div class="tz"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-share-2"/></svg></div><h3>You choose what's shared.</h3><p>Cards never carry body numbers.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band dark">
+ <div class="wrap foot">
+  <svg class="logo" viewBox="0 0 2340 418" role="img" aria-label="FLEXBOX"><use href="#fx-logo"/></svg>
+  <p style="color:#9d998f">Flex your move · <a href="https://flexboxclub.com">flexboxclub.com</a></p>
+ </div>
+</footer>
+
+<script>
+{
+ const bars=()=>document.querySelectorAll('.bar i[data-w]').forEach(b=>b.style.width=b.dataset.w);
+ const rv=[...document.querySelectorAll('.rv')];
+ const motion=matchMedia('(prefers-reduced-motion:no-preference)').matches;
+ if(motion&&'IntersectionObserver' in window){
+  rv.forEach(e=>{if(e.getBoundingClientRect().top>innerHeight)e.classList.add('out')});
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('out');if(x.target.querySelector('.bar'))bars();io.unobserve(x.target)}}),{threshold:.2});
+  rv.forEach(e=>io.observe(e));
+ } else bars();
+}
+</script>
+</body>
+</html>
