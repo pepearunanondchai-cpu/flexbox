@@ -3,8 +3,12 @@
 <title>FLEXBOX Healthspan Report</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Poppins:wght@200;300;400;500;600&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
+/* JetBrains Mono from our own static files (this page only): Google's variable file turns into a crooked font in a Chrome-made PDF */
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-display: swap; src: url('fonts/JetBrainsMono-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 500; font-display: swap; src: url('fonts/JetBrainsMono-Medium.ttf') format('truetype'); }
+
 /* Layout: five A4 pages stacked on a stone desk; every measure inside a page is in cqw so the page scales intact from phone to desktop. Single committed look. */
 :root {
   color-scheme: light;
@@ -150,6 +154,18 @@ svg.fx { display: block; }
 .retest b { font-size: 3.4cqw; font-weight: 400; letter-spacing: -.04em; }
 .retest .mono { color: #9d998f; }
 .th { font-family: 'Prompt', 'Poppins', sans-serif; }
+/* the 2 in VO2: the brand fonts have no subscript-2 glyph, and a system font there prints crooked */
+sub { font-size: .62em; line-height: 0; vertical-align: baseline; position: relative; top: .22em; }
+
+/* print: one sheet per page, edge to edge on A4, colours kept */
+@page { size: A4; margin: 0; }
+@media print {
+  body { padding: 0; background: #fff; }
+  .bar { display: none; }
+  .pages { display: block; }
+  .page { width: 210mm; max-width: none; height: 297mm; aspect-ratio: auto; box-shadow: none; break-after: page; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page:last-child { break-after: auto; }
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -254,7 +270,7 @@ svg.fx { display: block; }
         </div>
       </div>
       <div class="metrics">
-        <div class="m"><div class="top"><span><i class="dot d-up"></i><span class="mono mute">VO₂ max</span></span><span class="chip">+9.6</span></div><b>47.6</b><small>ml/kg/min</small><span class="was">Day 1: 38.0</span></div>
+        <div class="m"><div class="top"><span><i class="dot d-up"></i><span class="mono mute">VO<sub>2</sub> max</span></span><span class="chip">+9.6</span></div><b>47.6</b><small>ml/kg/min</small><span class="was">Day 1: 38.0</span></div>
         <div class="m"><div class="top"><span><i class="dot d-up"></i><span class="mono mute">Lean mass</span></span><span class="chip">+2.6 kg</span></div><b>48.8</b><small>kg</small><span class="was">Day 1: 46.2</span></div>
         <div class="m"><div class="top"><span><i class="dot d-up"></i><span class="mono mute">Visceral fat</span></span><span class="chip">−4</span></div><b>7</b><small>level (healthy below 10)</small><span class="was">Day 1: 11</span></div>
         <div class="m"><div class="top"><span><i class="dot d-up"></i><span class="mono mute">Mobility</span></span><span class="chip">+24</span></div><b>86</b><small>score / 100</small><span class="was">Day 1: 62</span></div>
@@ -274,7 +290,7 @@ svg.fx { display: block; }
       <div class="tests">
         <div class="t"><span class="no">T—01</span><div><h3>DNA Test <span class="chip am">1 flag</span></h3><p class="res">Power-leaning<small>athlete type · tested once</small></p><p>Fast recovery and rapid caffeine metabolism. Lower tendon resilience: we load tendons slowly and keep them in your Stretch plan.</p></div>
           <div class="viz"><div class="tr"><span>Power vs endurance</span><i style="--v:64%"></i></div><div class="tr"><span>Recovery speed</span><i style="--v:72%"></i></div><div class="tr"><span>Tendon resilience</span><i class="am" style="--v:41%"></i></div><div class="tr"><span>Caffeine metabolism</span><i style="--v:83%"></i></div></div></div>
-        <div class="t"><span class="no">T—02</span><div><h3>Metabolic Test <span class="chip">+9.6</span></h3><p class="res">47.6<small>VO₂ max · ml/kg/min</small></p><p>Top 25% for your age. Fat burning peaks at a heart rate of 132 bpm; that's your Zone 2 ceiling for cardio days.</p></div>
+        <div class="t"><span class="no">T—02</span><div><h3>Metabolic Test <span class="chip">+9.6</span></h3><p class="res">47.6<small>VO<sub>2</sub> max · ml/kg/min</small></p><p>Top 25% for your age. Fat burning peaks at a heart rate of 132 bpm; that's your Zone 2 ceiling for cardio days.</p></div>
           <div class="viz"><svg viewBox="0 0 300 110" aria-label="VO2 curve across five zones">
             <g fill="rgba(11,11,10,.04)" stroke="rgba(11,11,10,.08)"><rect x="0" y="0" width="60" height="96"/><rect x="60" y="0" width="60" height="96"/><rect x="120" y="0" width="60" height="96"/><rect x="180" y="0" width="60" height="96" fill="rgba(180,242,29,.18)"/><rect x="240" y="0" width="60" height="96" fill="rgba(180,242,29,.35)"/></g>
             <path d="M0,90 C50,86 90,74 130,60 C170,44 210,22 260,12 C280,9 290,8 300,8" fill="none" stroke="#0b0b0a" stroke-width="2.5"/><circle cx="300" cy="8" r="4" fill="#b4f21d" stroke="#0b0b0a" stroke-width="1.5"/>
@@ -311,7 +327,7 @@ svg.fx { display: block; }
           <span class="mono">You got back</span>
           <p class="big">3.1 yrs<small>biological age gap against calendar age</small></p>
           <div>
-            <div class="rowl"><span>Fitness (VO₂ max)</span><b>+25%</b></div>
+            <div class="rowl"><span>Fitness (VO<sub>2</sub> max)</span><b>+25%</b></div>
             <div class="rowl"><span>Lean mass</span><b>+2.6 kg</b></div>
             <div class="rowl"><span>Fat mass</span><b>−4.1 kg</b></div>
             <div class="rowl"><span>Mobility score</span><b>+24 pts</b></div>
@@ -346,7 +362,7 @@ svg.fx { display: block; }
         <div class="day"><span class="mono">Sun</span><div class="blk b-c">Rest · walk<small>8,000 steps</small></div></div>
       </div>
       <div class="targets">
-        <div class="tg"><span class="mono mute">VO₂ max</span><b>49.0</b><small>target by re-test</small></div>
+        <div class="tg"><span class="mono mute">VO<sub>2</sub> max</span><b>49.0</b><small>target by re-test</small></div>
         <div class="tg"><span class="mono mute">Mobility</span><b>90</b><small>score / 100</small></div>
         <div class="tg"><span class="mono mute">Shoulder symmetry</span><b>97%</b><small>left / right</small></div>
         <div class="tg"><span class="mono mute">Grip strength</span><b>29 kg</b><small>up from 27</small></div>
